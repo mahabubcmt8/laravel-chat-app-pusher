@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="assets/img/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png">
+    <link href="assets/img/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png">
+    <title>Meetup - Live Chat System Documentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-50">
+    <!-- Mobile Menu Button -->
+    <button class="md:hidden fixed top-4 left-4 z-50 bg-violet-700 text-white p-3 rounded-lg shadow-lg"
+        id="mobile-sidebar-toggle">
+        <i class="w-6 h-6" data-lucide="menu"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="p-6">
+            <!-- Logo -->
+            <div class="flex items-center mb-8">
+                <img alt="logo" class="w-8 h-8" src="assets/img/logo.png">
+                <span class="ml-2 text-xl font-bold text-gray-900">Meetup Docs</span>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="space-y-1">
+                <!-- Getting Started -->
+                <div>
+                    <a class="menu-item block px-4 py-2 text-gray-700 rounded-lg" href="#introduction">
+                        <i class="w-4 h-4 inline mr-2" data-lucide="home"></i>
+                        Introduction
+                    </a>
+                </div>
+
+                <!-- Package Contents -->
+                <div>
+                    <a class="menu-item block px-4 py-2 text-gray-700 rounded-lg" href="#package-contents">
+                        <i class="w-4 h-4 inline mr-2" data-lucide="folder-open"></i>
+                        Package Contents
+                    </a>
+                </div>
+
+                <!-- Installation -->
+                <div>
+                    <button
+                        class="menu-toggle w-full flex items-center justify-between px-4 py-2 text-gray-700 rounded-lg hover:bg-gray-100"
+                        data-target="installation-submenu">
+                        <span>
+                            <i class="w-4 h-4 inline mr-2" data-lucide="download"></i>
+                            Installation
+                        </span>
+                        <i class="w-4 h-4 transition-transform" data-lucide="chevron-down"></i>
+                    </button>
+                    <div class="submenu ml-6 mt-1 space-y-1 open" id="installation-submenu">
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg"
+                            href="#prerequisites">Prerequisites</a>
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg"
+                            href="#local-installation">Local Installation</a>
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg"
+                            href="#production-deployment">Production Deployment</a>
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg"
+                            href="#cpanel-installation">cPanel
+                            Installation</a>
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg" href="#quick-setup">Quick
+                            Setup</a>
+                    </div>
+                </div>
+
+                <!-- Admin Setup -->
+                <div>
+                    <a class="menu-item block px-4 py-2 text-gray-700 rounded-lg" href="#admin-setup">
+                        <i class="w-4 h-4 inline mr-2" data-lucide="shield-check"></i>
+                        Admin Setup
+                    </a>
+                </div>
+
+                <!-- Demo Admin Login -->
+                <div>
+                    <a class="menu-item block px-4 py-2 text-gray-700 rounded-lg" href="#admin-login">
+                        <i class="w-4 h-4 inline mr-2" data-lucide="key"></i>
+                       Demo Admin Login
+                    </a>
+                </div>
+
+                <!-- Configuration -->
+                <div>
+                    <button
+                        class="menu-toggle w-full flex items-center justify-between px-4 py-2 text-gray-700 rounded-lg hover:bg-gray-100"
+                        data-target="configuration-submenu">
+                        <span>
+                            <i class="w-4 h-4 inline mr-2" data-lucide="settings"></i>
+                            Configuration
+                        </span>
+                        <i class="w-4 h-4 transition-transform" data-lucide="chevron-down"></i>
+                    </button>
+                    <div class="submenu ml-6 mt-1 space-y-1 open" id="configuration-submenu">
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg"
+                            href="#environment-config">Environment</a>
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg"
+                            href="#ai-provider-config">AI Providers</a>
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg"
+                            href="#queue-cache-config">Queue & Cache</a>
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg"
+                            href="#pusher-config">Pusher</a>
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg" href="#pwa-setup">PWA
+                            Setup</a>
+                    </div>
+                </div>
+
+                
+
+                <!-- Features -->
+                <div>
+                    <button
+                        class="menu-toggle w-full flex items-center justify-between px-4 py-2 text-gray-700 rounded-lg hover:bg-gray-100"
+                        data-target="features-submenu">
+                        <span>
+                            <i class="w-4 h-4 inline mr-2" data-lucide="sparkles"></i>
+                            Features
+                        </span>
+                        <i class="w-4 h-4 transition-transform" data-lucide="chevron-down"></i>
+                    </button>
+                    <div class="submenu ml-6 mt-1 space-y-1 open" id="features-submenu">
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg"
+                            href="#realtime-chat">Real-time Chat</a>
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg" href="#ai-assistant">AI
+                            Assistant</a>
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg"
+                            href="#user-management">User Management</a>
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg"
+                            href="#notifications">Notifications</a>
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg"
+                            href="#online-status">Online Status</a>
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg"
+                            href="#dashboard">Dashboard</a>
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg"
+                            href="#settings">Settings</a>
+                    </div>
+                </div>
+
+                <!-- Troubleshooting -->
+                <div>
+                    <button
+                        class="menu-toggle w-full flex items-center justify-between px-4 py-2 text-gray-700 rounded-lg hover:bg-gray-100"
+                        data-target="troubleshooting-submenu">
+                        <span>
+                            <i class="w-4 h-4 inline mr-2" data-lucide="help-circle"></i>
+                            Troubleshooting
+                        </span>
+                        <i class="w-4 h-4 transition-transform" data-lucide="chevron-down"></i>
+                    </button>
+                    <div class="submenu ml-6 mt-1 space-y-1" id="troubleshooting-submenu">
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg"
+                            href="#installation-issues">Installation Issues</a>
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg" href="#ai-issues">AI
+                            Assistant Issues</a>
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg"
+                            href="#realtime-issues">Real-time Issues</a>
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg"
+                            href="#database-issues">Database Issues</a>
+                        <a class="menu-item block px-4 py-2 text-sm text-gray-600 rounded-lg"
+                            href="#performance-issues">Performance Issues</a>
+                    </div>
+                </div>
+            </nav>
+            <div class="mt-8 border-t border-gray-200 pt-6">
+                <a class="block px-4 py-2 text-violet-700 font-semibold rounded-lg hover:bg-violet-50 transition-colors"
+                    href="#help-support">
+                    <i class="w-4 h-4 inline mr-2" data-lucide="life-buoy"></i>
+                    Help & Support
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+        <!-- Header -->
+        <header class="py-8 pb-0">
+            <div class="mx-auto px-6">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">
+                    Meetup - The Ultimate AI-Powered Real-time Live Chat System
+                </h1>
+                <p class="text-xl text-shadow-purple-500">Complete Documentation & User Guide</p>
+            </div>
+        </header>
+
+        <div class="mx-auto px-6 py-12">
+            <!-- Introduction Section -->
+            <section class="mb-16" id="introduction">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Introduction</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <p class="text-gray-600 mb-6">Welcome to Meetup, a powerful real-time live chat system with
+                        AI-powered features. This documentation will guide you through installation, configuration, and
+                        usage of all features.</p>
+
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-purple-50 rounded-lg p-6">
+                            <div
+                                class="bg-violet-700 text-white w-12 h-12 rounded-full flex items-center justify-center mb-4 font-bold text-xl">
+                                1
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">Install</h3>
+                            <p class="text-gray-600 text-sm">Quick setup with Composer and NPM</p>
+                        </div>
+                        <div class="bg-purple-50 rounded-lg p-6">
+                            <div
+                                class="bg-violet-700 text-white w-12 h-12 rounded-full flex items-center justify-center mb-4 font-bold text-xl">
+                                2
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">Configure</h3>
+                            <p class="text-gray-600 text-sm">Set up database and AI providers</p>
+                        </div>
+                        <div class="bg-purple-50 rounded-lg p-6">
+                            <div
+                                class="bg-violet-700 text-white w-12 h-12 rounded-full flex items-center justify-center mb-4 font-bold text-xl">
+                                3
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">Launch</h3>
+                            <p class="text-gray-600 text-sm">Start chatting with real-time features</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-gray-900 to-gray-800 rounded-xl p-6 text-white">
+                        <h3 class="text-xl font-semibold mb-8">Technology Stack</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="text-center">
+                                <i class="w-8 h-8 mx-auto mb-2 text-violet-600" data-lucide="code"></i>
+                                <p class="text-sm">Laravel 12</p>
+                            </div>
+                            <div class="text-center">
+                                <i class="w-8 h-8 mx-auto mb-2 text-violet-600" data-lucide="database"></i>
+                                <p class="text-sm">MySQL</p>
+                            </div>
+                            <div class="text-center">
+                                <i class="w-8 h-8 mx-auto mb-2 text-violet-600" data-lucide="wind"></i>
+                                <p class="text-sm">Tailwind CSS</p>
+                            </div>
+                            <div class="text-center">
+                                <i class="w-8 h-8 mx-auto mb-2 text-violet-600" data-lucide="zap"></i>
+                                <p class="text-sm">Pusher</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Package Contents Section -->
+            <section class="mb-16" id="package-contents">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Package Contents</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <p class="text-gray-600 mb-6">After extracting the downloaded zip file, you will find the following directory structure:</p>
+                    <div class="bg-gray-900 text-green-400 p-6 rounded-lg font-mono text-sm leading-relaxed overflow-x-auto">
+                        <pre>
+main_file/
+    ├── documentation/
+    ├   ├── index.html
+    ├   └── screenshots/
+    ├── source_code/
+    ├   ├── app/
+    ├   ├── bootstrap/
+    ├   ├── config/
+    ├   ├── database/
+    ├   ├── public/
+    ├   ├── resources/
+    ├   ├── routes/
+    ├   ├── storage/
+    ├   ├── tests/
+    ├   ├── .htaccess
+    ├   ├── artisan
+    ├   ├── .env.example
+    ├   ├── composer.json
+    ├   ├── composer.lock
+    ├   ├── package.json
+    ├   └── vite.config.js          
+    ├── readme.txt
+    ├── changelog.txt
+    ├── database.sql
+    ├── database_with_data.sql
+                    </pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Installation Section -->
+            <section class="mb-16" id="prerequisites">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Prerequisites</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <p class="text-gray-600 mb-6">Before installing Meetup, ensure your system meets the following
+                        requirements:</p>
+                    <div class="space-y-4">
+                        <div class="flex items-start bg-purple-50 p-4 rounded-lg">
+                            <i class="w-6 h-6 text-green-500 mr-3 mt-0.5 flex-shrink-0" data-lucide="check-circle"></i>
+                            <div>
+                                <h3 class="font-semibold text-lg">PHP 8.2 or Higher</h3>
+                                <p class="text-gray-600">Required for Laravel 12 framework</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start bg-purple-50 p-4 rounded-lg">
+                            <i class="w-6 h-6 text-green-500 mr-3 mt-0.5 flex-shrink-0" data-lucide="check-circle"></i>
+                            <div>
+                                <h3 class="font-semibold text-lg">Composer 2.0+</h3>
+                                <p class="text-gray-600">PHP dependency manager</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start bg-purple-50 p-4 rounded-lg">
+                            <i class="w-6 h-6 text-green-500 mr-3 mt-0.5 flex-shrink-0" data-lucide="check-circle"></i>
+                            <div>
+                                <h3 class="font-semibold text-lg">Node.js 18+ and NPM (Optional)</h3>
+                                <p class="text-gray-600">For frontend asset compilation (Optional)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start bg-purple-50 p-4 rounded-lg">
+                            <i class="w-6 h-6 text-green-500 mr-3 mt-0.5 flex-shrink-0" data-lucide="check-circle"></i>
+                            <div>
+                                <h3 class="font-semibold text-lg">MySQL 5.7+ or MariaDB 10.3+</h3>
+                                <p class="text-gray-600">Database server</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start bg-purple-50 p-4 rounded-lg">
+                            <i class="w-6 h-6 text-green-500 mr-3 mt-0.5 flex-shrink-0" data-lucide="check-circle"></i>
+                            <div>
+                                <h3 class="font-semibold text-lg">Apache or Nginx</h3>
+                                <p class="text-gray-600">Web server</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start bg-purple-50 p-4 rounded-lg">
+                            <i class="w-6 h-6 text-green-500 mr-3 mt-0.5 flex-shrink-0" data-lucide="check-circle"></i>
+                            <div>
+                                <h3 class="font-semibold text-lg">Required PHP Extensions</h3>
+                                <p class="text-gray-600">BCMath, Ctype, Fileinfo, JSON, Mbstring, OpenSSL, PDO, Tokenizer, XML</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="text-xl font-semibold my-6">Folder Permissions</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start bg-purple-50 p-4 rounded-lg">
+                            <i class="w-6 h-6 text-green-500 mr-3 mt-0.5 flex-shrink-0" data-lucide="check-circle"></i>
+                            <div>
+                                <h3 class="font-semibold text-lg">Writable permissions for:</h3>
+                                <p class="text-gray-600"><code>775</code> permission required for <code>storage/</code> and <code>bootstrap/cache/</code> directories</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-16" id="local-installation">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Local Installation</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="space-y-8">
+                        <!-- Step 1 -->
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <div
+                                    class="bg-violet-700 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-3">
+                                    1
+                                </div>
+                                <h3 class="text-2xl font-semibold">Extract Files</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">Extract the downloaded zip file to your desired location:</p>
+                            <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                                <div>unzip meetup.zip -d /path/to/your/directory</div>
+                                <div class="mt-2">cd /path/to/your/directory/meetup</div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <div
+                                    class="bg-violet-700 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-3">
+                                    2
+                                </div>
+                                <h3 class="text-2xl font-semibold">Install Dependencies</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">Install PHP dependencies:</p>
+                            <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm mb-2">
+                                <div>composer install</div>
+                                <div class="mt-2 text-gray-500"># Optional: Only if you want to customize assets</div>
+                                <div>npm install</div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <div
+                                    class="bg-violet-700 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-3">
+                                    3
+                                </div>
+                                <h3 class="text-2xl font-semibold">Configure Environment</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">Set up your environment file:</p>
+                            <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm mb-4">
+                                <div>cp .env.example .env</div>
+                                <div class="mt-2">php artisan key:generate</div>
+                            </div>
+                            <p class="text-gray-600 mb-4">Edit the <code
+                                    class="bg-gray-200 px-2 py-1 rounded">.env</code> file and configure your database:
+                            </p>
+                            <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                                <div>DB_DATABASE=meetup</div>
+                                <div>DB_USERNAME=root</div>
+                                <div>DB_PASSWORD=your_password</div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <div
+                                    class="bg-violet-700 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-3">
+                                    4
+                                </div>
+                                <h3 class="text-2xl font-semibold">Run Migrations & Build Assets</h3>
+                            </div>
+                            <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                                <div>php artisan migrate</div>
+                                <div class="mt-2 text-gray-500"># Optional: Only if you ran npm install</div>
+                                <div>npm run build</div>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <div
+                                    class="bg-violet-700 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-3">
+                                    5
+                                </div>
+                                <h3 class="text-2xl font-semibold">Start Development Server</h3>
+                            </div>
+                            <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm mb-4">
+                                <div>composer run dev</div>
+                            </div>
+                            <div class="bg-green-50 border-l-4 border-green-500 p-4">
+                                <p class="text-sm text-green-700">Visit <strong>http://localhost:8000</strong> in your
+                                    browser!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-16" id="production-deployment">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Production Deployment</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 mb-6">
+                        <p class="text-sm text-yellow-700">Production deployment requires additional security and
+                            optimization steps to ensure your application runs smoothly and securely.</p>
+                    </div>
+                    <div class="space-y-8">
+                        <!-- 1. Server Permissions -->
+                        <div>
+                            <h3 class="text-xl font-semibold mb-3">1. Server Permissions</h3>
+                            <p class="text-gray-600 mb-3">Ensure your web server (e.g., www-data) has write access to
+                                the following directories:</p>
+                            <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                                <div>chmod -R 775 storage bootstrap/cache</div>
+                                <div>chown -R www-data:www-data storage bootstrap/cache</div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Install Dependencies -->
+                        <div>
+                            <h3 class="text-xl font-semibold mb-3">2. Install Dependencies</h3>
+                            <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                                <div>composer install --optimize-autoloader --no-dev</div>
+                                <div class="mt-2 text-gray-500"># Optional: Only if you want to customize assets</div>
+                                <div>npm run build</div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Environment Configuration -->
+                        <div>
+                            <h3 class="text-xl font-semibold mb-3">3. Environment Configuration</h3>
+                            <p class="text-gray-600 mb-3">Update your <code>.env</code> file for production:</p>
+                            <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                                <div>APP_ENV=production</div>
+                                <div>APP_DEBUG=false</div>
+                                <div># Ensure you generate a secure application key if not already done</div>
+                                <div>php artisan key:generate</div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Optimization -->
+                        <div>
+                            <h3 class="text-xl font-semibold mb-3">4. Optimization</h3>
+                            <p class="text-gray-600 mb-3">Cache configuration and routes for better performance:</p>
+                            <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                                <div>php artisan config:cache</div>
+                                <div>php artisan route:cache</div>
+                                <div>php artisan view:cache</div>
+                            </div>
+                        </div>
+                        <!-- 5. Database Migrations -->
+                        <div>
+                            <h3 class="text-xl font-semibold mb-3">5. Database Migrations</h3>
+                            <p class="text-gray-600 mb-3">Run migrations to update your production database schema</p>
+                            <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                                <div>php artisan migrate</div> <br>
+                                <div>With default data: <br> php artisan migrate:fresh --seed</div>
+                            </div>
+                        </div>
+
+                        <!-- 6. Storage Symbolic Link -->
+                        <div>
+                            <h3 class="text-xl font-semibold mb-3">6. Storage Symbolic Link</h3>
+                            <p class="text-gray-600 mb-3">Create a symbolic link for storage:</p>
+                            <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                                <div>php artisan storage:link</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-16" id="cpanel-installation">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">cPanel Installation</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="space-y-8">
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <div
+                                    class="bg-violet-700 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-3">
+                                    1
+                                </div>
+                                <h3 class="text-2xl font-semibold">Upload Files</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">Upload the project files to your cPanel:</p>
+                            <ul class="list-disc list-inside text-gray-600 space-y-2 ml-4">
+                                <li>Compress your local project folder into a <strong>ZIP</strong> file.</li>
+                                <li>Log in to cPanel and open <strong>File Manager</strong>.</li>
+                                <li>Navigate to your domain directory (usually <code>public_html</code>).</li>
+                                <li>Upload and extract the ZIP file.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <div
+                                    class="bg-violet-700 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-3">
+                                    2
+                                </div>
+                                <h3 class="text-2xl font-semibold">Create Database</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">Set up a MySQL database:</p>
+                            <ul class="list-disc list-inside text-gray-600 space-y-2 ml-4">
+                                <li>Go to <strong>MySQL Database Wizard</strong> in cPanel.</li>
+                                <li>Create a new database.</li>
+                                <li>Create a new user and assign it to the database with <strong>All
+                                        Privileges</strong>.
+                                </li>
+                                <li>Note down the Database Name, Username, and Password.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <div
+                                    class="bg-violet-700 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-3">
+                                    3
+                                </div>
+                                <h3 class="text-2xl font-semibold">Configure Environment</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">Update the <code>.env</code> file:</p>
+                            <ul class="list-disc list-inside text-gray-600 space-y-2 ml-4">
+                                <li>Rename <code>.env.example</code> to <code>.env</code> (if you haven't already).</li>
+                                <li>Edit the file and update database credentials:</li>
+                            </ul>
+                            <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm mt-3">
+                                <div>APP_URL=https://your-domain.com</div>
+                                <div>DB_DATABASE=your_cpanel_db_name</div>
+                                <div>DB_USERNAME=your_cpanel_db_user</div>
+                                <div>DB_PASSWORD=your_cpanel_db_password</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <div
+                                    class="bg-violet-700 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-3">
+                                    4
+                                </div>
+                                <h3 class="text-2xl font-semibold">Install Dependencies (Terminal)</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">If you have SSH access (Terminal) in cPanel:</p>
+                            <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm mb-4">
+                                <div>cd /path/to/public_html</div>
+                                <div>composer install --optimize-autoloader --no-dev</div>
+                                <div>php artisan key:generate</div>
+                                <div>php artisan storage:link</div>
+                                <div>php artisan migrate</div> <br>
+                                <div>With default data: <br> php artisan migrate:fresh --seed</div>
+                            </div>
+                            <div class="bg-purple-50 border-l-4 border-violet-500 p-4">
+                                <p class="text-sm text-gray-700 mb-2"><strong>No SSH access?</strong> If you don't have
+                                    terminal (SSH) access, you can use the built-in web routes to run essential
+                                    commands:</p>
+                                <ul class="list-disc list-inside text-sm text-gray-700 space-y-1 mb-2">
+                                    <li><code>/system/storage-link</code> - Run <code>php artisan storage:link</code>
+                                        (Required for images)</li>
+                                    <li><code>/system/catch-clear</code> - Run <code>php artisan cache:clear</code></li>
+                                </ul>
+                                <p class="text-sm text-gray-700 mt-4"><strong>Alternative Database Setup:</strong> If
+                                    you cannot run migrations, we have provided two SQL files:
+                                    <code>database.sql</code> (clean install) and
+                                    <code>database_with_data.sql</code> (with demo data). Simply import your preferred
+                                    file using <strong>phpMyAdmin</strong>.</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <div
+                                    class="bg-violet-700 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-3">
+                                    5
+                                </div>
+                                <h3 class="text-2xl font-semibold">Symlink Setup (Important)</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">Ensure the <code>public</code> folder is correctly served.</p>
+                            <ul class="list-disc list-inside text-gray-600 space-y-2 ml-4">
+                                <li>Move the contents of the <code>public</code> folder to <code>public_html</code>.
+                                </li>
+                                <li>Move the rest of the application files to a folder outside <code>public_html</code>
+                                    (e.g., <code>meetup_core</code>), or update <code>index.php</code> to point to the
+                                    correct paths.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-16" id="quick-setup">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Quick Setup</h2>
+                <div class="bg-gradient-to-r from-violet-500 to-black rounded-xl shadow-lg p-8 text-white">
+                    <p class="mb-4">For a faster setup, use the built-in setup script:</p>
+                    <div class="bg-black/30 p-4 rounded-lg font-mono text-sm mb-4">
+                        <code>composer run setup</code>
+                    </div>
+                    <p class="text-sm text-purple-100">This automatically installs dependencies, generates keys, and
+                        runs migrations.</p>
+                </div>
+            </section>
+
+             <!-- Admin Panel Setup Section -->
+            <section class="mb-16" id="admin-setup">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Admin Panel Setup</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-6 mb-6">
+                        <div class="flex">
+                            <i class="w-6 h-6 text-yellow-500 mr-3 flex-shrink-0" data-lucide="alert-triangle"></i>
+                            <div>
+                                <h3 class="text-lg font-semibold text-yellow-800 mb-2">Important: Admin Access Required
+                                </h3>
+                                <p class="text-yellow-700">Without setting up an admin email, you will NOT have access
+                                    to:</p>
+                                <ul class="list-disc list-inside text-yellow-700 mt-2 space-y-1">
+                                    <li>Dashboard</li>
+                                    <li>User Management</li>
+                                    <li>System Settings</li>
+                                    <li>Full Administrative Features</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold mb-4">Setting Up Admin Access</h3>
+                    <p class="text-gray-600 mb-6">To access the admin panel and all administrative features, you must
+                        configure your admin email in the <code class="bg-gray-200 px-2 py-1 rounded">.env</code> file.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="text-xl font-semibold mb-3 flex items-center">
+                                <div
+                                    class="bg-violet-700 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 text-sm">
+                                    1
+                                </div>
+                                Open Your .env File
+                            </h4>
+                            <p class="text-gray-600 mb-3">Locate and open the <code
+                                    class="bg-gray-200 px-2 py-1 rounded">.env</code> file in your project root
+                                directory.</p>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xl font-semibold mb-3 flex items-center">
+                                <div
+                                    class="bg-violet-700 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 text-sm">
+                                    2
+                                </div>
+                                Set Your Admin Email
+                            </h4>
+                            <p class="text-gray-600 mb-3">Add or update the <code
+                                    class="bg-gray-200 px-2 py-1 rounded">ADMIN_EMAIL</code> variable with your email
+                                address:</p>
+                            <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                                <div>ADMIN_EMAIL="your-admin-email@example.com"</div>
+                            </div>
+                            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mt-4">
+                                <p class="text-sm text-blue-700">
+                                    <strong>Example:</strong> <code
+                                        class="bg-blue-100 px-2 py-1 rounded">ADMIN_EMAIL="admin@meetup.com"</code>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xl font-semibold mb-3 flex items-center">
+                                <div
+                                    class="bg-violet-700 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 text-sm">
+                                    3
+                                </div>
+                                Register With Admin Email
+                            </h4>
+                            <p class="text-gray-600 mb-3">When creating your account, use the exact email address you
+                                set in the <code class="bg-gray-200 px-2 py-1 rounded">ADMIN_EMAIL</code> variable.</p>
+                            <div class="bg-purple-50 p-4 rounded-lg">
+                                <p class="text-gray-700"><strong>Important:</strong> The email you register with must
+                                    match the <code class="bg-gray-200 px-2 py-1 rounded">ADMIN_EMAIL</code> exactly to
+                                    gain admin access.</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xl font-semibold mb-3 flex items-center">
+                                <div
+                                    class="bg-violet-700 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3 text-sm">
+                                    4
+                                </div>
+                                Access Admin Features
+                            </h4>
+                            <p class="text-gray-600 mb-3">Once logged in with your admin email, you'll have access to:
+                            </p>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-4 rounded-lg">
+                                    <h5 class="font-semibold mb-2 flex items-center">
+                                        <i class="w-5 h-5 text-violet-600 mr-2" data-lucide="layout-dashboard"></i>
+                                        Dashboard
+                                    </h5>
+                                    <p class="text-sm text-gray-600">View analytics, statistics, and system overview</p>
+                                </div>
+                                <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-4 rounded-lg">
+                                    <h5 class="font-semibold mb-2 flex items-center">
+                                        <i class="w-5 h-5 text-violet-600 mr-2" data-lucide="users"></i>
+                                        User Management
+                                    </h5>
+                                    <p class="text-sm text-gray-600">Add, edit, delete users and import/export data</p>
+                                </div>
+                                <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-4 rounded-lg">
+                                    <h5 class="font-semibold mb-2 flex items-center">
+                                        <i class="w-5 h-5 text-violet-600 mr-2" data-lucide="settings"></i>
+                                        System Settings
+                                    </h5>
+                                    <p class="text-sm text-gray-600">Configure application-wide settings and preferences
+                                    </p>
+                                </div>
+                                <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-4 rounded-lg">
+                                    <h5 class="font-semibold mb-2 flex items-center">
+                                        <i class="w-5 h-5 text-violet-600 mr-2" data-lucide="shield-check"></i>
+                                        Full Access
+                                    </h5>
+                                    <p class="text-sm text-gray-600">Complete administrative control over the system</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-red-50 border-l-4 border-red-500 p-6 mt-8">
+                        <div class="flex">
+                            <i class="w-6 h-6 text-red-500 mr-3 flex-shrink-0" data-lucide="alert-circle"></i>
+                            <div>
+                                <h3 class="text-lg font-semibold text-red-800 mb-2">Security Note</h3>
+                                <p class="text-red-700">Keep your admin email secure and use a strong password. Only
+                                    share admin access with trusted individuals.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+             <!--Demo Admin Panel login Section -->
+            <section class="mb-16" id="admin-login">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Demo Admin Login Credentials</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-4 rounded-lg">
+                                    <h5 class="font-semibold mb-2 flex items-center">
+                                        <i class="w-5 h-5 text-violet-600 mr-2" data-lucide="key"></i>
+                                        Demo Login
+                                    </h5>
+                                    <p class="text-sm text-gray-600">Email: <strong>admin@example.com</strong></p>
+                                    <p class="text-sm text-gray-600">Password: <strong>12345678</strong></p>
+                                    <p class="text-sm text-gray-600 mt-2 italic">Note: These are demo login credentials. They will work only with default data migration.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Configuration Sections -->
+            <section class="mb-16" id="environment-config">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Environment Configuration</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h3 class="text-2xl font-semibold mb-4">Basic Settings</h3>
+                    <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm mb-6">
+                        <div>APP_NAME=Meetup</div>
+                        <div>APP_ENV=local</div>
+                        <div>APP_DEBUG=true</div>
+                        <div>APP_URL=http://localhost:8000</div>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold mb-4">Database Configuration</h3>
+                    <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm mb-6">
+                        <div>DB_CONNECTION=mysql</div>
+                        <div>DB_HOST=127.0.0.1</div>
+                        <div>DB_PORT=3306</div>
+                        <div>DB_DATABASE=meetup</div>
+                        <div>DB_USERNAME=root</div>
+                        <div>DB_PASSWORD=your_password</div>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold mb-4">Broadcast Configuration</h3>
+                    <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                        <div>BROADCAST_CONNECTION=pusher</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-16" id="ai-provider-config">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">AI Provider Configuration</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-4">Option 1: Google Gemini (Recommended)</h3>
+                            <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                                <div>AI_PROVIDER=gemini</div>
+                                <div>AI_API_KEY=your_gemini_key</div>
+                                <div>AI_MODEL=gemini-1.5-flash</div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-4">Option 2: OpenRouter</h3>
+                            <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                                <div>OPENROUTER_API_KEY=your_key</div>
+                                <div>OPENROUTER_MODEL=openai/gpt-3.5-turbo</div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-4">Option 3: OpenAI</h3>
+                            <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                                <div>AI_PROVIDER=openai</div>
+                                <div>AI_API_KEY=your_openai_key</div>
+                                <div>AI_MODEL=gpt-3.5-turbo</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-4">Option 4: GUI Setup</h3>
+                            <p class="mb-4">You can setup the AI provider from the system settings.</p>
+                            <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                                <img src="screenshots/system-settings-12.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-16" id="queue-cache-config">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Queue & Cache Configuration</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                        <div>QUEUE_CONNECTION=database</div>
+                        <div>CACHE_STORE=database</div>
+                        <div>SESSION_DRIVER=database</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-16" id="pusher-config">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Pusher Configuration</h2>
+                <p class="mb-4">Pusher configuration is required for live chat.</p>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm mb-6">
+                        <div>PUSHER_APP_ID=your_app_id</div>
+                        <div>PUSHER_APP_KEY=your_app_key</div>
+                        <div>PUSHER_APP_SECRET=your_app_secret</div>
+                        <div>PUSHER_APP_CLUSTER=your_app_cluster</div>
+                    </div>
+
+                    <p class="text-gray-600">
+                        To obtain these credentials, create an account at <a href="https://pusher.com" class="text-blue-600 hover:underline" target="_blank">pusher.com</a>, create a new "Channels" app, and navigate to the <strong>App Keys</strong> section in your dashboard.
+                    </p>
+                </div>
+            </section>
+
+            <section class="mb-16" id="pwa-setup">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">PWA Setup & Configuration</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold mb-4">PWA Icons</h3>
+                        <p class="text-gray-600 mb-4">You can customize the Progressive Web App (PWA) icons by replacing
+                            the
+                            images in the <code class="bg-gray-200 px-2 py-1 rounded">public/pwa-icons/</code>
+                            directory. These icons appear when users install the app on their devices.</p>
+
+                        <div class="bg-purple-50 p-6 rounded-lg mb-6">
+                            <h4 class="font-semibold mb-3">Required Icon Sizes (PNG format):</h4>
+                            <ul class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                                <li class="flex items-center"><i class="w-4 h-4 text-violet-600 mr-2"
+                                        data-lucide="image"></i> 48.png (48x48)
+                                </li>
+                                <li class="flex items-center"><i class="w-4 h-4 text-violet-600 mr-2"
+                                        data-lucide="image"></i> 72.png (72x72)
+                                </li>
+                                <li class="flex items-center"><i class="w-4 h-4 text-violet-600 mr-2"
+                                        data-lucide="image"></i> 96.png (96x96)
+                                </li>
+                                <li class="flex items-center"><i class="w-4 h-4 text-violet-600 mr-2"
+                                        data-lucide="image"></i> 128.png (128x128)
+                                </li>
+                                <li class="flex items-center"><i class="w-4 h-4 text-violet-600 mr-2"
+                                        data-lucide="image"></i> 144.png (144x144)
+                                </li>
+                                <li class="flex items-center"><i class="w-4 h-4 text-violet-600 mr-2"
+                                        data-lucide="image"></i> 152.png (152x152)
+                                </li>
+                                <li class="flex items-center"><i class="w-4 h-4 text-violet-600 mr-2"
+                                        data-lucide="image"></i> 192.png (192x192)
+                                </li>
+                                <li class="flex items-center"><i class="w-4 h-4 text-violet-600 mr-2"
+                                        data-lucide="image"></i> 512.png (512x512)
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4">
+                            <p class="text-sm text-yellow-700"><strong>Note:</strong> Ensure your new icons use the
+                                exact
+                                same filenames (e.g., <code class="bg-yellow-100 px-1 rounded">192.png</code>) to
+                                maintain
+                                compatibility with the manifest file.</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-4">Manifest Configuration</h3>
+                        <p class="text-gray-600 mb-4">The PWA manifest file defines how your app appears on user
+                            devices,
+                            including the app name and theme colors. You can find it at <code
+                                class="bg-gray-200 px-2 py-1 rounded">public/manifest.json</code>.</p>
+                        <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                            <div>{</div>
+                            <div class="ml-4">"name": "Meetup - Live Chat System",</div>
+                            <div class="ml-4">"short_name": "Meetup",</div>
+                            <div class="ml-4">"start_url": "/",</div>
+                            <div class="ml-4">"background_color": "#724FF9",</div>
+                            <div class="ml-4">"theme_color": "#724FF9",</div>
+                            <div class="ml-4">"display": "standalone",</div>
+                            <div class="ml-4">...</div>
+                            <div>}</div>
+                        </div>
+                        <p class="text-gray-600 mt-4 text-sm">You can modify the <code
+                                class="bg-gray-100 px-1 rounded">name</code>, <code
+                                class="bg-gray-100 px-1 rounded">short_name</code>, and <code
+                                class="bg-gray-100 px-1 rounded">theme_color</code> fields to match your branding.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Sections -->
+            <section class="mb-16" id="realtime-chat">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Real-time Chat System</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                        <div class="relative group cursor-pointer" onclick="openLightbox(this.querySelector('img'))">
+                            <img alt="Chat Web"
+                                class="w-full h-64 object-cover rounded-lg shadow-md hover:opacity-90 transition-opacity"
+                                src="screenshots/chat.png">
+                            <div
+                                class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-lg">
+                                <i class="text-white w-6 h-6" data-lucide="maximize-2"></i>
+                            </div>
+                        </div>
+
+                        <div class="relative group cursor-pointer" onclick="openLightbox(this.querySelector('img'))">
+                            <img alt="Chat List"
+                                class="w-full h-64 object-cover object-top rounded-lg shadow-md hover:opacity-90 transition-opacity"
+                                src="screenshots/chat-list.png">
+                            <div
+                                class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-lg">
+                                <i class="text-white w-6 h-6" data-lucide="maximize-2"></i>
+                            </div>
+                        </div>
+                        <div class="relative group cursor-pointer" onclick="openLightbox(this.querySelector('img'))">
+                            <img alt="Create Group"
+                                class="w-full h-64 object-cover rounded-lg shadow-md hover:opacity-90 transition-opacity"
+                                src="screenshots/add-friend.png">
+                            <div
+                                class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-lg">
+                                <i class="text-white w-6 h-6" data-lucide="maximize-2"></i>
+                            </div>
+                        </div>
+                        <div class="relative group cursor-pointer" onclick="openLightbox(this.querySelector('img'))">
+                            <img alt="Create Group"
+                                class="w-full h-64 object-cover rounded-lg shadow-md hover:opacity-90 transition-opacity"
+                                src="screenshots/create-group.png">
+                            <div
+                                class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-lg">
+                                <i class="text-white w-6 h-6" data-lucide="maximize-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3 flex items-center">
+                                <i class="w-6 h-6 text-violet-600 mr-2" data-lucide="users-2"></i>
+                                1-on-1 & Group Chats
+                            </h3>
+                            <p class="text-gray-600">Create private conversations or group chats with multiple
+                                participants.</p>
+                        </div>
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3 flex items-center">
+                                <i class="w-6 h-6 text-violet-600 mr-2" data-lucide="zap"></i>
+                                Real-time Updates
+                            </h3>
+                            <p class="text-gray-600">Messages appear instantly powered by Pusher.</p>
+                        </div>
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3 flex items-center">
+                                <i class="w-6 h-6 text-violet-600 mr-2" data-lucide="pencil"></i>
+                                Typing Indicators
+                            </h3>
+                            <p class="text-gray-600">See when other users are typing in real-time.</p>
+                        </div>
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3 flex items-center">
+                                <i class="w-6 h-6 text-violet-600 mr-2" data-lucide="check-check"></i>
+                                Read Receipts
+                            </h3>
+                            <p class="text-gray-600">Track message delivery and read status.</p>
+                        </div>
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3 flex items-center">
+                                <i class="w-6 h-6 text-violet-600 mr-2" data-lucide="user-plus"></i>
+                                Start new chat
+                            </h3>
+                            <p class="text-gray-600">Add new friends to your chat list.</p>
+                        </div>
+
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3 flex items-center">
+                                <i class="w-6 h-6 text-violet-600 mr-2" data-lucide="users"></i>
+                                Create new group
+                            </h3>
+                            <p class="text-gray-600">Create new group with your friends.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-16" id="ai-assistant">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">AI Assistant Integration</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="relative group cursor-pointer" onclick="openLightbox(this.querySelector('img'))">
+                            <img alt="AI Chat Summary"
+                                class="w-full h-88 object-cover object-top rounded-lg shadow-md hover:opacity-90 transition-opacity"
+                                src="screenshots/ai-suggession.png">
+                            <div
+                                class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-lg">
+                                <i class="text-white w-8 h-8" data-lucide="maximize-2"></i>
+                            </div>
+                        </div>
+                        <div class="relative group cursor-pointer" onclick="openLightbox(this.querySelector('img'))">
+                            <img alt="AI Suggestions"
+                                class="w-full h-88 object-cover object-top rounded-lg shadow-md hover:opacity-90 transition-opacity"
+                                src="screenshots/ai-chat-summery.png">
+                            <div
+                                class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-lg">
+                                <i class="text-white w-8 h-8" data-lucide="maximize-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3">AI Chat Assistant</h3>
+                            <p class="text-gray-600">Chat directly with an AI assistant for instant help and answers.
+                            </p>
+                        </div>
+                        <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3">Chat Summaries</h3>
+                            <p class="text-gray-600">Generate AI-powered summaries of long conversations.</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3">Smart Suggestions</h3>
+                            <p class="text-gray-600">Get AI-generated response suggestions.</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3">Multiple Providers</h3>
+                            <p class="text-gray-600">Choose between OpenAI, Gemini, or OpenRouter.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-16" id="user-management">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">User Management</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="relative group cursor-pointer" onclick="openLightbox(this.querySelector('img'))">
+                            <img alt="User Management List"
+                                class="w-full h-88 object-cover object-top rounded-lg shadow-md hover:opacity-90 transition-opacity"
+                                src="screenshots/user-management.png">
+                            <div
+                                class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-lg">
+                                <i class="text-white w-8 h-8" data-lucide="maximize-2"></i>
+                            </div>
+                        </div>
+                        <div class="relative group cursor-pointer" onclick="openLightbox(this.querySelector('img'))">
+                            <img alt="User Import"
+                                class="w-full h-88 object-cover object-top rounded-lg shadow-md hover:opacity-90 transition-opacity"
+                                src="screenshots/user-import.png">
+                            <div
+                                class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-lg">
+                                <i class="text-white w-8 h-8" data-lucide="maximize-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3">Add/Edit/Delete</h3>
+                            <p class="text-gray-600">Complete CRUD operations for users.</p>
+                        </div>
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3">CSV Import/Export</h3>
+                            <p class="text-gray-600">Bulk user operations via CSV files.</p>
+                        </div>
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3">Search & Filter</h3>
+                            <p class="text-gray-600">Find users quickly with powerful search.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-16" id="notifications">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Real-time Notifications</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="image-viewer mb-6" data-group="notifications">
+                            <div class="relative group cursor-pointer"
+                                onclick="openLightbox(this.querySelector('img'))">
+                                <img alt="User Management List"
+                                    class="w-full h-88 object-cover object-top rounded-lg shadow-md hover:opacity-90 transition-opacity"
+                                    src="screenshots/notification.png">
+                                <div
+                                    class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-lg">
+                                    <i class="text-white w-8 h-8" data-lucide="maximize-2"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3">New Message Alerts</h3>
+                            <p class="text-gray-600">Get notified instantly when you receive new messages.</p>
+                        </div>
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3">Customizable Settings</h3>
+                            <p class="text-gray-600">Control notification preferences and mute conversations.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-16" id="online-status">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Online Status & Presence</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3 flex items-center">
+                                <div class="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
+                                Online Indicators
+                            </h3>
+                            <p class="text-gray-600">Green dot shows when users are currently active.</p>
+                        </div>
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3 flex items-center">
+                                <i class="w-6 h-6 text-violet-600 mr-2" data-lucide="clock"></i>
+                                Last Seen
+                            </h3>
+                            <p class="text-gray-600">View when users were last active.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-16" id="dashboard">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Dashboard & Analytics</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="relative group cursor-pointer" onclick="openLightbox(this.querySelector('img'))">
+                            <img alt="Dashboard View 1"
+                                class="w-full h-88 object-cover object-top rounded-lg shadow-md hover:opacity-90 transition-opacity"
+                                src="screenshots/dashboard-1.png">
+                            <div
+                                class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-lg">
+                                <i class="text-white w-8 h-8" data-lucide="maximize-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3">Statistics Cards</h3>
+                            <p class="text-gray-600">View total users, conversations, and messages at a glance.</p>
+                        </div>
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3">Activity Charts</h3>
+                            <p class="text-gray-600">Visualize chat activity trends over time.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-16" id="settings">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Settings & Configuration</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div class="relative group cursor-pointer" onclick="openLightbox(this.querySelector('img'))">
+                            <img alt="System Settings"
+                                class="w-full h-88 object-cover object-top rounded-lg shadow-md hover:opacity-90 transition-opacity"
+                                src="screenshots/system-settings.png">
+                            <div
+                                class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-lg">
+                                <i class="text-white w-6 h-6" data-lucide="maximize-2"></i>
+                            </div>
+                        </div>
+                        <div class="relative group cursor-pointer" onclick="openLightbox(this.querySelector('img'))">
+                            <img alt="Email Settings"
+                                class="w-full h-88 object-cover object-top rounded-lg shadow-md hover:opacity-90 transition-opacity"
+                                src="screenshots/system-settings-12.png">
+                            <div
+                                class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-lg">
+                                <i class="text-white w-6 h-6" data-lucide="maximize-2"></i>
+                            </div>
+                        </div>
+                        <div class="relative group cursor-pointer" onclick="openLightbox(this.querySelector('img'))">
+                            <img alt="Profile Settings"
+                                class="w-full h-88 object-cover object-top rounded-lg shadow-md hover:opacity-90 transition-opacity"
+                                src="screenshots/profile-setting.png">
+                            <div
+                                class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-lg">
+                                <i class="text-white w-6 h-6" data-lucide="maximize-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3">Profile Settings</h3>
+                            <p class="text-gray-600">Update profile information and avatar.</p>
+                        </div>
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-3">AI Provider Config</h3>
+                            <p class="text-gray-600">Configure AI provider settings.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Troubleshooting Sections -->
+            <section class="mb-16" id="installation-issues">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Installation Issues</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-xl font-semibold mb-3 text-red-600">Composer Install Fails</h3>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <p class="font-semibold text-green-800 mb-2">Solution:</p>
+                                <ol class="list-decimal list-inside text-gray-700 space-y-2">
+                                    <li>Check PHP version: <code class="bg-gray-200 px-2 py-1 rounded">php -v</code>
+                                    </li>
+                                    <li>Update Composer: <code
+                                            class="bg-gray-200 px-2 py-1 rounded">composer self-update</code></li>
+                                    <li>Clear cache: <code
+                                            class="bg-gray-200 px-2 py-1 rounded">composer clear-cache</code>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-3 text-red-600">Migration Errors</h3>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <p class="font-semibold text-green-800 mb-2">Solution:</p>
+                                <ol class="list-decimal list-inside text-gray-700 space-y-2">
+                                    <li>Verify database credentials in .env</li>
+                                    <li>Ensure database exists</li>
+                                    <li>Run: <code
+                                            class="bg-gray-200 px-2 py-1 rounded">php artisan migrate</code>
+                                    </li>
+                                    <li>With default data: <br> php artisan migrate:fresh --seed</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-16" id="ai-issues">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">AI Assistant Issues</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-xl font-semibold mb-3 text-red-600">AI Not Responding</h3>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <p class="font-semibold text-green-800 mb-2">Solution:</p>
+                                <ol class="list-decimal list-inside text-gray-700 space-y-2">
+                                    <li>Verify AI provider is configured in .env</li>
+                                    <li>Check API key is valid</li>
+                                    <li>Clear config cache: <code
+                                            class="bg-gray-200 px-2 py-1 rounded">php artisan config:clear</code></li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-16" id="realtime-issues">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Real-time Features Issues</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-xl font-semibold mb-3 text-red-600">Messages Not Appearing in Real-time</h3>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <p class="font-semibold text-green-800 mb-2">Solution:</p>
+                                <ol class="list-decimal list-inside text-gray-700 space-y-2">
+                                    <li>Verify Pusher credentials in .env</li>
+                                    <li>Ensure queue worker is running</li>
+                                    <li>Check browser console for errors</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-16" id="database-issues">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Database Issues</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-xl font-semibold mb-3 text-red-600">Connection Refused</h3>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <p class="font-semibold text-green-800 mb-2">Solution:</p>
+                                <ol class="list-decimal list-inside text-gray-700 space-y-2">
+                                    <li>Verify MySQL is running</li>
+                                    <li>Check database credentials</li>
+                                    <li>Test connection: <code
+                                            class="bg-gray-200 px-2 py-1 rounded">mysql -u root -p</code>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-16" id="performance-issues">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Performance Issues</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-xl font-semibold mb-3 text-red-600">Slow Page Load Times</h3>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <p class="font-semibold text-green-800 mb-2">Solution:</p>
+                                <ol class="list-decimal list-inside text-gray-700 space-y-2">
+                                    <li>Enable caching: <code
+                                            class="bg-gray-200 px-2 py-1 rounded">php artisan config:cache</code></li>
+                                    <li>Optimize routes: <code
+                                            class="bg-gray-200 px-2 py-1 rounded">php artisan route:cache</code></li>
+                                    <li>Use production build (Optional): <code
+                                            class="bg-gray-200 px-2 py-1 rounded">npm run build</code></li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-16" id="help-support">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Help & Support</h2>
+                <div class="bg-gradient-to-r from-violet-600 to-indigo-700 rounded-xl shadow-lg p-8 text-white">
+                    <div class="flex flex-col md:flex-row items-center justify-between">
+                        <div class="mb-6 md:mb-0 md:mr-8">
+                            <h3 class="text-2xl font-bold mb-4">Need Customization or Help?</h3>
+                            <p class="text-violet-100 text-lg mb-6">
+                                We are here to help you with installation, customization, or any issues you might face.
+                                Our team is usually available 24/7.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <a class="inline-flex items-center justify-center px-6 py-3 bg-white text-violet-700 font-semibold rounded-lg hover:bg-violet-50 transition-colors"
+                                    href="mailto:support@winxlab.com">
+                                    <i class="w-5 h-5 mr-2" data-lucide="mail"></i>
+                                    support@winxlab.com
+                                </a>
+                                <a class="inline-flex items-center justify-center px-6 py-3 bg-violet-800 text-white font-semibold rounded-lg hover:bg-violet-900 transition-colors border border-violet-500"
+                                    href="https://winxlab.com/#contact" target="_blank">
+                                    <i class="w-5 h-5 mr-2" data-lucide="message-circle"></i>
+                                    Contact Us
+                                </a>
+                            </div>
+                        </div>
+                        <div class="hidden md:block">
+                            <i class="w-32 h-32 text-violet-300 opacity-50" data-lucide="headphones"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-white py-12">
+            <div class="mx-auto px-6">
+                <div class="text-center">
+                    <div class="flex items-center justify-center mb-4">
+                        <img alt="logo" class="w-8 h-8" src="assets/img/logo.png">
+                        <span class="ml-2 text-xl font-bold">Meetup</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Real-time live chat system with AI-powered features</p>
+                    <p class="text-gray-500">&copy; 2025 <a class="text-violet-700" href="https://winxlab.com"
+                            target="_blank">WinxLab</a>
+                        All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/lucide.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Sidebar menu toggle functionality
+        document.querySelectorAll('.menu-toggle').forEach(button => {
+            button.addEventListener('click', function () {
+                const targetId = this.getAttribute('data-target');
+                const submenu = document.getElementById(targetId);
+                const icon = this.querySelector('i[data-lucide="chevron-down"]');
+
+                submenu.classList.toggle('open');
+                icon.style.transform = submenu.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+            });
+        });
+
+        // Mobile sidebar toggle
+        const mobileSidebarToggle = document.getElementById('mobile-sidebar-toggle');
+        const sidebar = document.getElementById('sidebar');
+
+        mobileSidebarToggle.addEventListener('click', function () {
+            sidebar.classList.toggle('mobile-open');
+        });
+
+        // Close mobile sidebar when clicking a link
+        document.querySelectorAll('.sidebar a').forEach(link => {
+            link.addEventListener('click', function () {
+                if (window.innerWidth < 768) {
+                    sidebar.classList.remove('mobile-open');
+                }
+            });
+        });
+
+        // Active menu item highlighting
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '-80px 0px -80% 0px'
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    document.querySelectorAll('.menu-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    const activeLink = document.querySelector(`.menu-item[href="#${id}"]`);
+                    if (activeLink) {
+                        activeLink.classList.add('active');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section[id]').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+    <!-- Lightbox -->
+    <div class="lightbox-overlay" id="lightbox">
+        <div class="absolute top-4 right-4 text-white cursor-pointer z-50 p-2" onclick="closeLightbox()">
+            <i class="w-8 h-8" data-lucide="x"></i>
+        </div>
+        <img alt="Full screen preview" class="lightbox-content" id="lightbox-img" src="">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Close lightbox on escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeLightbox();
+            });
+
+            // Close on clicking outside image
+            document.getElementById('lightbox')?.addEventListener('click', (e) => {
+                if (e.target === e.currentTarget) closeLightbox();
+            });
+        });
+
+        // Lightbox functionality
+        function openLightbox(imgElement) {
+            if (!imgElement) return;
+
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+
+            lightboxImg.src = imgElement.src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+
+</html>
